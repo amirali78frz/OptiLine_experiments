@@ -1,5 +1,9 @@
 # OptiLine-Py: experiments
 
+![Three racelines driven by the same controller on Budapest](animations/race_budapest.gif)
+
+*Closed-loop laps on Budapest at 2x speed. The minimum-curvature and PM-OCP lines leave the track (red); DBO-CMA, started from the PM-OCP line, stays within the limits. Limits are checked for a 1.0 m wide vehicle.*
+
 Notebooks, inputs and videos for the experiments of the paper
 *OptiLine-Py: A Raceline Optimisation Framework*.
 
@@ -68,3 +72,4 @@ Vehicle 1.
   minimum-curvature line and from the PM-OCP line (`*_from_PM_OCP.mp4`). The
   left panel shows the whole track and where the car left the limits; the right
   panel follows the car and plots its excursion beyond the limits along the lap.
+  `race_budapest.gif`, shown at the top of this page, races three of these lines.
