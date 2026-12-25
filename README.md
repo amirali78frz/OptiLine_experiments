@@ -10,7 +10,7 @@ The OptiLine-Py package itself:
 ## Requirements
 
 ```bash
-pip install OptiLine-Py==0.2.10 pandas threadpoolctl jupyter
+pip install OptiLine-Py==0.2.10 pandas threadpoolctl psutil jupyter
 ```
 
 `OptiLine-Py` installs its own dependencies, including `fbga-py` (FBGA velocity
@@ -20,15 +20,28 @@ first run.
 
 The zeroth-order solvers are unseeded and every result is the mean over three
 runs, so a rerun reproduces the reported numbers up to their standard deviation.
+Every notebook logs wall-clock and CPU time (all threads and worker processes)
+for each method.
+
+Method names follow the paper: SP (shortest path), MC (minimum curvature),
+PM-OCP (point-mass minimum-lap-time OCP), DT-OCP (double-track minimum-lap-time
+OCP, Vehicle 2 only), BZO (bilevel zeroth-order) and DBO (direct black-box
+optimisation), each with the ZORM (-ZO) or CMA-ES (-CMA) solver. In the code the
+DBO solver is `Blackbox_raceline` and the BZO solver `Opt_min_CurvTime`.
+
+Vehicle numbers are the other way round in the paper. The small-scale vehicle of
+`Experiments.ipynb` (Vehicle 1 here) is Vehicle 2 there, and the full-scale car of
+`Experiments_GGV_extraction.ipynb` (Vehicle 2 here, `input_files/vehicle_2/`) is
+Vehicle 1.
 
 ## Notebooks
 
 | Notebook | Content | Paper |
 |---|---|---|
-| `Experiments.ipynb` | Vehicle 1 on Brands Hatch, Melbourne, Catalunya and Budapest: shortest path, minimum curvature, PM-OCP, bilevel (BZO) and direct blackbox (BBA) with ZORM and CMA-ES; computation times; initialisation modes; convergence; the RMS longitudinal-acceleration cost; QC/PQC verification on all 25 maps | Vehicle 1 results, QC and PQC verification, Appendix A |
-| `Experiments_GGV_extraction.ipynb` | Full-scale Catalunya with the GGV envelope extracted from the double-track minimum-lap-time solution (MLT-DT): all methods against PM-OCP and MLT-DT, velocity profiles, racelines, path length and envelope usage | Benchmarking against an OCP-extracted GGV envelope |
+| `Experiments.ipynb` | Vehicle 1 on Brands Hatch, Zandvoort, Catalunya and Budapest: SP, MC, PM-OCP, BZO and DBO with ZORM and CMA-ES; computation times; speed and lateral offset against PM-OCP; initialisation modes; convergence; the number of cost evaluations and the effect of half and double iteration budgets, from the saved runs in `budget_results/` (set `RUN_BUDGET = True` to redo them); the RMS longitudinal-acceleration cost; the QC/PQC figure, replotted from the saved 25-map run in `QC_PQC_results/` (set `RUN_QC = True` to redo that run) | Vehicle 1 results, QC and PQC verification, Appendix A |
+| `Experiments_GGV_extraction.ipynb` | Full-scale Catalunya with the GGV envelope extracted from the double-track minimum-lap-time solution (DT-OCP): all methods against PM-OCP and DT-OCP, velocity profiles and racelines with zooms on two corners, path length and envelope usage | Results with Vehicle 2 on a full-scale circuit |
 | `Experiments_nondiff.ipynb` | Two non-differentiable costs on Budapest: the time spent near the acceleration limit, and the lap time of a simulated closed loop (kinematic bicycle, tracking controller, slow steering actuator), with the videos in `animations/` | Custom non-differentiable cost; closed-loop trackability |
-| `Experiments_fbga.ipynb` | The FBGA profiler in place of the forward--backward profiler, for both proposed methods on Sepang, plus further FBGA tests (generic g--g envelopes, downforce, g--g usage, discretisation) | Appendix B |
+| `Experiments_fbga.ipynb` | The FBGA profiler in place of the forward--backward profiler, for both proposed methods on Sepang (cells up to the benchmark summary), plus further FBGA tests (generic g--g envelopes, downforce, g--g usage, discretisation) | Appendix B |
 
 ## Folders
 
@@ -42,10 +55,16 @@ runs, so a rerun reproduces the reported numbers up to their standard deviation.
     (`racecar.ini`).
   - Vehicle 2, the full-scale Catalunya case: the track (`Catalunya.txt`), the
     vehicle (`vehicle_2/vehicle.json`), the extracted GGV envelope
-    (`ggv_sportcar.json`), and the two reference solutions, MLT-DT
+    (`ggv_sportcar.json`), and the two reference solutions, DT-OCP
     (`mlt_dt_sol_selected.csv`) and PM-OCP (`mlts_pm_solution.csv`).
+- **`QC_PQC_results/`**: the saved results of the 25-map QC/PQC run, from which
+  the QC figure is drawn.
+- **`budget_results/`**: the saved lap times of BZO and DBO at half, one and two
+  times the paper's iteration budgets, and of DBO-ZO on Catalunya with a larger
+  smoothing radius.
 - **`animations/`**: one video per line of the closed-loop example on Budapest,
   driven at its planned speed: minimum curvature, centreline, lap-time optimum,
-  PM-OCP, and the median BBA-ZO and BBA-CMA runs. The left panel shows the
-  whole track and where the car left the limits; the right panel follows the car
-  and plots its excursion beyond the limits along the lap.
+  PM-OCP, and the median DBO-ZO and DBO-CMA runs, started from the
+  minimum-curvature line and from the PM-OCP line (`*_from_PM_OCP.mp4`). The
+  left panel shows the whole track and where the car left the limits; the right
+  panel follows the car and plots its excursion beyond the limits along the lap.
