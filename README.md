@@ -14,7 +14,7 @@ The OptiLine-Py package itself:
 ## Requirements
 
 ```bash
-pip install OptiLine-Py==0.2.10 pandas threadpoolctl psutil jupyter
+pip install OptiLine-Py==0.2.12 pandas threadpoolctl psutil jupyter
 ```
 
 `OptiLine-Py` installs its own dependencies, including `fbga-py` (FBGA velocity
