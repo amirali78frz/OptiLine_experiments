@@ -73,3 +73,18 @@ Vehicle 1.
   left panel shows the whole track and where the car left the limits; the right
   panel follows the car and plots its excursion beyond the limits along the lap.
   `race_budapest.gif`, shown at the top of this page, races three of these lines.
+
+## Licence
+
+The notebooks, results and animations are released under the GNU Lesser General
+Public License v3.0 (see [LICENSE](LICENSE)), as is the
+[OptiLine-Py](https://github.com/amirali78frz/OptiLine) package.
+
+- The maps in `maps/` come from
+  [f1tenth_racetracks](https://github.com/f1tenth/f1tenth_racetracks) and are
+  under the GNU General Public License v3.0 (see [maps/LICENSE](maps/LICENSE)),
+  except Berlin and Modena, which come from
+  [global_racetrajectory_optimization](https://github.com/TUMFTM/global_racetrajectory_optimization)
+  of the Technical University of Munich (LGPL-3.0).
+- `ggv.csv`, `ax_max_machines.csv` and `racecar.ini` in `input_files/` are taken
+  or adapted from the same TUM repository (LGPL-3.0).
